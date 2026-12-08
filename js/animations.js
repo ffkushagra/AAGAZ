@@ -180,16 +180,17 @@ export function initHeroPortal() {
       getComputedStyle(document.documentElement).getPropertyValue('--accent-secondary').trim() ||
       '#c084fc';
 
-    // Core Aura
-    const grad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, 145 + pulseStrength * 45);
-    grad.addColorStop(0, accent);
-    grad.addColorStop(0.4, 'rgba(255, 60, 172, 0.28)');
-    grad.addColorStop(0.75, 'rgba(139, 92, 246, 0.14)');
-    grad.addColorStop(1, 'transparent');
-    ctx.fillStyle = grad;
-    ctx.globalAlpha = 0.62 + pulseStrength * 0.35;
+    // Core Aura (Solid Soft Translucent Halos, Zero Gradients)
+    ctx.fillStyle = secondary;
+    ctx.globalAlpha = 0.14 + pulseStrength * 0.15;
     ctx.beginPath();
-    ctx.arc(w / 2, h / 2, 160, 0, Math.PI * 2);
+    ctx.arc(w / 2, h / 2, 130 + pulseStrength * 35, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = accent;
+    ctx.globalAlpha = 0.16 + pulseStrength * 0.2;
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, 80 + pulseStrength * 20, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
 

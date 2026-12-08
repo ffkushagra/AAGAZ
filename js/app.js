@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((hub) => {
         const quoteFromDelhi = calculateQuote({ fromId: 'delhi', toId: hub.id, passengers: 1 });
         return `
-          <article class="dest-card" style="--card-accent: ${hub.accentColor}; --card-gradient: ${hub.gradient};">
+          <article class="dest-card" style="--card-accent: ${hub.accentColor};">
             <div class="dest-visual-banner">
               ${getMotifSvg(hub.motif)}
               <div class="dest-top-tags">
