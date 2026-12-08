@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-mood="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TelePort Express — Wherever You Go, Desire to Travel</title>
+  <meta name="description" content="TelePort Express — Wherever You Go, Desire to Travel. Step into a booth in Delhi and step out anywhere in the world in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Starlight / Quantum Depth Canvas -->
+  <canvas id="quantum-bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Minimalist Floating Pill Header (Grail-Inspired) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-shell">
+      <div class="header-inner">
+        <a href="#hero" class="brand-logo" aria-label="TelePort Express Home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" />
+              <circle cx="18" cy="18" r="7.5" stroke="var(--accent-primary)" stroke-width="1.75" />
+              <circle cx="18" cy="18" r="2.2" fill="var(--accent-primary)" />
+            </svg>
+          </span>
+          <span class="brand-text">TelePort <em>Express</em></span>
+          <span class="year-badge">2040</span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#destinations" class="nav-link">Destinations</a>
+          <a href="#booking" class="nav-link">Book Transit</a>
+          <a href="#safety" class="nav-link">Safety &amp; FAQs</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="sound-toggle-btn" aria-pressed="false" title="Toggle Quantum Soundscape">
+            <span class="sound-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="btn-label-sm">Audio: Off</span>
+          </button>
+          <button type="button" class="btn-ghost-sm" id="my-passes-btn" aria-label="View Saved Quantum Passes">
+            Passes <span class="pass-count-badge" id="pass-count-badge">0</span>
+          </button>
+          <a href="#booking" class="btn-primary-sm">Enter Booth</a>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Live Delhi Hub Telemetry Strip -->
+      <div class="telemetry-bar">
+        <div class="telemetry-live">
+          <span class="pulse-dot"></span>
+          <span>DELHI CP HUB: <strong>ONLINE</strong></span>
+        </div>
+        <div class="telemetry-metrics" id="telemetry-ticker">
+          <span>COHERENCE <strong class="mono">99.999999%</strong></span>
+          <span>AVG TRANSIT <strong class="mono">1.42s</strong></span>
+          <span>LOCAL TIME <strong class="mono" id="live-local-time">--:--:--</strong></span>
+          <span>NEXT WAVE <strong class="mono" id="next-wave-countdown">--:--</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 HERO SECTION (Editorial Serif + 3D Quantum Totem + Floating Cards into Phone Mockup) -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-stack">
+        <div class="hero-editorial reveal-up">
+          <div class="hero-kicker">
+            <span class="kicker-tag">01 / WORLD'S FIRST QUANTUM TRANSIT</span>
+            <span class="kicker-year mono">NEW DELHI &bull; YEAR 2040</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-brand-line">TelePort <em>Express</em></span>
+            <span class="hero-tagline">Wherever You Go, Desire to Travel.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Life isn't meant to be spent in airport queues. Step into a Connaught Place Quantum Booth,
+            dissolve across entangled photon relays, and materialize in Tokyo, Reykjavik, Zermatt,
+            Cairo, or New York faster than a heartbeat.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#booking" class="btn-primary-lg">
+              <span>Book Your First Teleport</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#how-it-works" class="btn-secondary-lg">
+              <span>Explore Scan &rarr; Rebuild</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Grail-Style Showcase Stage: Interactive 3D Totem + Rising Floating Transit Cards + Device Mockup -->
+        <div class="hero-stage reveal-up">
+          <!-- Floating Collectible Route Cards (Left) -->
+          <div class="floating-deck-col left-deck" aria-hidden="true">
+            <div class="float-card card-a">
+              <span class="mono fc-tag">QUEST 01 &bull; TOKYO</span>
+              <strong>1.82s from Delhi</strong>
+              <small>Neo-Shibuya Skyport</small>
+            </div>
+            <div class="float-card card-b">
+              <span class="mono fc-tag">QUEST 02 &bull; REYKJAVIK</span>
+              <strong>1.41s from Delhi</strong>
+              <small>Aurora Borealis Dome</small>
+            </div>
+          </div>
+
+          <!-- Centerpiece Hardware Mockup + Interactive 3D Quantum Totem -->
+          <div class="portal-card device-frame">
+            <div class="device-notch"><span></span></div>
+            <div class="portal-header">
+              <span class="mono status-chip"><span class="pulse-dot"></span> BOOTH CP-01</span>
+              <span class="mono coord-chip" id="hero-portal-route">DEL &rarr; TYO</span>
+            </div>
+
+            <div class="portal-chamber" id="hero-portal-chamber">
+              <canvas id="hero-portal-canvas" width="420" height="330" aria-label="Interactive 3D Quantum Totem Portal"></canvas>
+              <div class="portal-hud-overlay">
+                <div class="hud-corner top-left">PHASE: <span id="hero-phase-label">ENTANGLED STANDBY</span></div>
+                <div class="hud-corner bottom-right">FIDELITY: <span class="mono">99.999999%</span></div>
+              </div>
+              <button type="button" class="portal-trigger-btn" id="hero-test-pulse-btn">
+                TEST QUANTUM PULSE
+              </button>
+            </div>
+
+            <div class="portal-quick-bar">
+              <div class="quick-route-select">
+                <label for="hero-quick-dest">Quick Route from Delhi</label>
+                <select id="hero-quick-dest" class="custom-select-sm">
+                  <option value="tokyo">Tokyo Skyport (1.82s)</option>
+                  <option value="reykjavik">Reykjavik Aurora (1.41s)</option>
+                  <option value="zermatt">Swiss Alps Zermatt (1.18s)</option>
+                  <option value="cairo">New Giza Oasis (0.94s)</option>
+                  <option value="newyork">New York Orbital (2.38s)</option>
+                </select>
+              </div>
+              <button type="button" class="btn-accent-sm" id="hero-jump-book-btn">Lock Route &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Floating Stats & Guarantee Cards (Right) -->
+          <div class="floating-deck-col right-deck" aria-hidden="true">
+            <div class="float-card card-c">
+              <span class="mono fc-tag">ZERO-JET TRANSIT</span>
+              <strong>0 kg CO₂ Emitted</strong>
+              <small>Pure Photonic Corridor</small>
+            </div>
+            <div class="float-card card-d">
+              <span class="mono fc-tag">DUAL-BUFFER LOCK</span>
+              <strong>99.999999% Safe</strong>
+              <small>0.004ms Instant Rollback</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Pill Stats Strip -->
+        <div class="hero-stats-row reveal-up">
+          <div class="stat-pill">
+            <span class="stat-value mono">0.9s – 2.4s</span>
+            <span class="stat-label">Global Arrival Window</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value mono">0 kg CO₂</span>
+            <span class="stat-label">Zero-Jet Emissions</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value mono">ISO-2040</span>
+            <span class="stat-label">Dual-Buffer Safety Lock</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grail-Inspired Editorial Manifesto Band -->
+    <section class="manifesto-band reveal-up">
+      <div class="container manifesto-inner">
+        <p class="manifesto-text">
+          You weren't born to lose twelve hours in metal tubes.
+          <em>Step off autopilot—and turn continents into neighborhoods.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 HOW TELEPORTATION WORKS -->
+    <section id="how-it-works" class="section-block">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-num mono">02 / QUANTUM TRANSIT ARCHITECTURE</span>
+          <h2 class="section-title">How Teleportation <em>Works</em></h2>
+          <p class="section-desc">
+            Pure 2040 photon-matter physics. Switch through each stage below or run the full
+            animated simulation to watch a traveler transition from Delhi to any destination pad.
+          </p>
+        </div>
+
+        <div class="process-lab grail-surface reveal-up">
+          <div class="process-controls">
+            <div class="stage-tabs" role="tablist" aria-label="Teleportation Stages">
+              <button type="button" class="stage-tab active" data-stage="scan" role="tab" aria-selected="true">
+                <span class="stage-idx mono">01</span>
+                <span class="stage-meta">
+                  <strong>SCAN</strong>
+                  <small>Sub-Atomic Mapping</small>
+                </span>
+              </button>
+              <button type="button" class="stage-tab" data-stage="transmit" role="tab" aria-selected="false">
+                <span class="stage-idx mono">02</span>
+                <span class="stage-meta">
+                  <strong>TRANSMIT</strong>
+                  <small>Entangled Relay Burst</small>
+                </span>
+              </button>
+              <button type="button" class="stage-tab" data-stage="rebuild" role="tab" aria-selected="false">
+                <span class="stage-idx mono">03</span>
+                <span class="stage-meta">
+                  <strong>REBUILD</strong>
+                  <small>Coherent Materialization</small>
+                </span>
+              </button>
+            </div>
+
+            <button type="button" class="btn-primary-sm sim-play-btn" id="run-process-sim-btn">
+              <span class="play-icon">&#9654;</span> Run Full 3-Stage Simulation
+            </button>
+          </div>
+
+          <div class="process-stage-grid">
+            <div class="process-visualizer">
+              <canvas id="process-canvas" width="640" height="360" aria-label="Animated Scan Transmit Rebuild Diagram"></canvas>
+              <div class="sim-progress-track">
+                <div class="sim-progress-fill" id="sim-progress-fill"></div>
+              </div>
+              <div class="sim-hud-bar mono">
+                <span id="sim-hud-state">STAGE: 01 // QUANTUM TOMOGRAPHY</span>
+                <span id="sim-hud-timer">ELAPSED: 0.00s</span>
+              </div>
+            </div>
+
+            <div class="process-details" id="process-details">
+              <div class="stage-badge mono" id="stage-badge">PHASE 01 &bull; 0.38 SECONDS</div>
+              <h3 id="stage-title">Cryo-Laser Sub-Atomic Scan</h3>
+              <p id="stage-description">
+                As the Delhi booth doors seal, 4,096 femtosecond LIDAR arrays capture your exact quantum state—every cell, neural synapse, and carry-on item—encrypting 4.2 zettabytes into a zero-loss blueprint while verifying your consciousness signature.
+              </p>
+
+              <div class="stage-specs-grid" id="stage-specs-grid">
+                <div class="spec-box">
+                  <span class="spec-label">Resolution</span>
+                  <span class="spec-val mono">10⁻¹⁵ m (Femtoscale)</span>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">Buffer Safety</span>
+                  <span class="spec-val mono">Dual-Checksums</span>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">Passenger Feel</span>
+                  <span class="spec-val mono">Warm Mint Breeze</span>
+                </div>
+              </div>
+
+              <div class="stage-callout">
+                <strong>No-Cloning Guarantee:</strong> Under the 2040 Heisenberg Protocol, your origin pattern dissolves simultaneously as transmission locks—there is only ever <em>one</em> you.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 DESTINATIONS (Grail-Style Collectible Quest Cards) -->
+    <section id="destinations" class="section-block">
+      <div class="container">
+        <div class="section-header destinations-header-row reveal-up">
+          <div>
+            <span class="section-num mono">03 / GLOBAL ARRIVAL DECK</span>
+            <h2 class="section-title">Choose Your <em>World</em></h2>
+            <p class="section-desc">
+              Collectible real-world arrival pads. Each hub shifts the atmosphere, climate chamber,
+              and visual mood across the entire experience.
+            </p>
+          </div>
+          <button type="button" class="btn-ghost-sm" id="reset-mood-btn">Reset Page Mood</button>
+        </div>
+
+        <div class="destinations-grid" id="destinations-grid">
+          <!-- Populated dynamically by js/app.js with tilt-reactive Grail cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 INTERACTIVE BOOKING EXPERIENCE -->
+    <section id="booking" class="section-block">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-num mono">04 / QUANTUM RESERVATION ENGINE</span>
+          <h2 class="section-title">Lock Your <em>Transit</em></h2>
+          <p class="section-desc">
+            Select your departure booth, destination hub, wave slot, and pod class.
+            Your Quantum Pass updates live as you configure your trip.
+          </p>
+        </div>
+
+        <div class="booking-workspace grail-surface reveal-up">
+          <form class="booking-form" id="booking-form" novalidate>
+            <div class="booking-step-indicator">
+              <span class="step-pill active" data-bstep="1">1. Route &amp; Wave</span>
+              <span class="step-pill" data-bstep="2">2. Pod &amp; Carry-On</span>
+              <span class="step-pill" data-bstep="3">3. Bio-ID</span>
+            </div>
+
+            <!-- Google Maps Global Journey Selector -->
+            <div class="gmaps-selector-box">
+              <div class="gmaps-header">
+                <div>
+                  <span class="mono gmaps-kicker">GOOGLE MAPS JOURNEY SELECTOR</span>
+                  <small>Search any city/landmark or click anywhere on the globe to teleport beyond the 5 hubs</small>
+                </div>
+                <div class="gmaps-mode-tabs" role="tablist">
+                  <button type="button" class="gmaps-tab active" id="tab-pin-map" role="tab" aria-selected="true">Pin Globe</button>
+                  <button type="button" class="gmaps-tab" id="tab-live-gmaps" role="tab" aria-selected="false">Google Maps View</button>
+                </div>
+              </div>
+
+              <div class="gmaps-search-row">
+                <input
+                  type="text"
+                  id="map-search-input"
+                  list="global-places-list"
+                  placeholder="Search any destination (e.g., Paris, Dubai, Bali, or 48.85, 2.35)..."
+                  autocomplete="off"
+                />
+                <datalist id="global-places-list"></datalist>
+                <button type="button" class="btn-primary-sm" id="map-search-btn">Locate</button>
+              </div>
+
+              <div class="gmaps-viewport">
+                <div id="pin-map-pane" class="pin-map-pane">
+                  <canvas id="world-map-canvas" width="680" height="270" aria-label="Interactive Global Teleport Destination Map"></canvas>
+                  <span class="map-hint mono">Click anywhere on the map to drop your arrival pin</span>
+                </div>
+                <div id="live-gmaps-pane" class="live-gmaps-pane" hidden>
+                  <iframe
+                    id="gmaps-iframe"
+                    title="Google Maps Destination View"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="about:blank"
+                  ></iframe>
+                </div>
+              </div>
+
+              <div class="gmaps-footer">
+                <span class="mono" id="map-picked-readout">No custom destination pinned — pick on map or select a hub below</span>
+                <a id="gmaps-ext-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="gmaps-ext-link">
+                  Open in Google Maps &#8599;
+                </a>
+              </div>
+            </div>
+
+            <div class="form-row-route">
+              <div class="form-group">
+                <label for="book-from">Departure Booth (From)</label>
+                <select id="book-from" name="from" required></select>
+              </div>
+
+              <button type="button" class="swap-route-btn" id="swap-route-btn" title="Swap Departure and Arrival" aria-label="Swap Departure and Arrival">
+                &#8644;
+              </button>
+
+              <div class="form-group">
+                <label for="book-to">Arrival Hub (To)</label>
+                <select id="book-to" name="to" required></select>
+              </div>
+            </div>
+
+            <div class="route-error-msg" id="route-error-msg" role="alert" hidden>
+              Origin and destination hubs cannot be the same. Please select two different cities.
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="book-date">Departure Date</label>
+                <input type="date" id="book-date" name="date" required />
+              </div>
+
+              <div class="form-group">
+                <label for="book-wave">Quantum Wave Slot</label>
+                <select id="book-wave" name="wave" required>
+                  <option value="08:00 IST — Morning Wave">08:00 IST &bull; Morning Wave (Clear)</option>
+                  <option value="11:30 IST — Midday Surge">11:30 IST &bull; Midday Surge (4 booths left)</option>
+                  <option value="16:45 IST — Golden Meridian">16:45 IST &bull; Golden Meridian (Clear)</option>
+                  <option value="21:15 IST — Night Entanglement">21:15 IST &bull; Night Entanglement (-10% Off-Peak)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label>Passengers (Max 6 per Sync Wave)</label>
+                <div class="stepper-control">
+                  <button type="button" class="stepper-btn" id="pax-minus" aria-label="Decrease passengers">&minus;</button>
+                  <span class="stepper-value mono" id="pax-display">1</span>
+                  <input type="hidden" id="book-passengers" name="passengers" value="1" />
+                  <button type="button" class="stepper-btn" id="pax-plus" aria-label="Increase passengers">+</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="book-luggage">Matter-Compression Carry-On</label>
+                <select id="book-luggage" name="luggage">
+                  <option value="pocket">Pocket Essentials Only (Up to 5 kg &bull; Included)</option>
+                  <option value="cabin">Compressed Cabin Pod (Up to 25 kg &bull; +₹3,500)</option>
+                  <option value="expedition">Quantum Cargo Crate (Up to 70 kg &bull; +₹9,000)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Select Teleportation Booth Class</label>
+              <div class="cabin-grid" id="cabin-grid">
+                <label class="cabin-card selected">
+                  <input type="radio" name="cabin" value="economy" checked />
+                  <div class="cabin-header">
+                    <strong>Quantum Standard</strong>
+                    <span class="mono">1.0x</span>
+                  </div>
+                  <p>Shared wave timing, standard cryo-scan chamber, 5 kg personal carry.</p>
+                </label>
+
+                <label class="cabin-card">
+                  <input type="radio" name="cabin" value="business" />
+                  <div class="cabin-header">
+                    <strong>Entangled Business</strong>
+                    <span class="mono">1.45x</span>
+                  </div>
+                  <p>Priority zero-queue booth, decompression tea, 15% faster routing.</p>
+                </label>
+
+                <label class="cabin-card">
+                  <input type="radio" name="cabin" value="vip" />
+                  <div class="cabin-header">
+                    <strong>Zero-Lag VIP Private</strong>
+                    <span class="mono">2.1x</span>
+                  </div>
+                  <p>Private photon corridor, climate pre-match, arrival drone.</p>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="book-name">Lead Traveler Full Name</label>
+                <input type="text" id="book-name" name="travelerName" placeholder="Full legal name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="book-email">Quantum Pass Email / Bio-ID</label>
+                <input type="email" id="book-email" name="travelerEmail" placeholder="you@domain.com" required />
+              </div>
+            </div>
+
+            <div class="form-error-banner" id="form-error-banner" role="alert" hidden></div>
+
+            <button type="submit" class="btn-primary-lg btn-submit-booking" id="confirm-booking-btn">
+              <span>Confirm &amp; Generate Quantum Pass</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <!-- Grail Device-Frame Live Telemetry Summary -->
+          <aside class="booking-summary device-frame-subtle" aria-label="Live Route Summary">
+            <div class="summary-top">
+              <span class="mono summary-kicker">LIVE TELEPORT PASS PREVIEW</span>
+              <div class="summary-route-visual">
+                <div class="route-node">
+                  <span class="node-code mono" id="sum-from-code">DEL</span>
+                  <span class="node-city" id="sum-from-name">New Delhi</span>
+                </div>
+                <div class="route-arc">
+                  <span class="arc-time mono" id="sum-transit-time">— sec</span>
+                  <div class="arc-line"><span class="arc-packet"></span></div>
+                  <span class="arc-dist mono" id="sum-distance">— km</span>
+                </div>
+                <div class="route-node right">
+                  <span class="node-code mono" id="sum-to-code">—</span>
+                  <span class="node-city" id="sum-to-name">Select Destination</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-breakdown">
+              <div class="sum-row">
+                <span>Departure Date &amp; Wave</span>
+                <strong id="sum-datetime" class="mono">Select date</strong>
+              </div>
+              <div class="sum-row">
+                <span>Travelers &times; Class</span>
+                <strong id="sum-pax-class">1 &times; Standard</strong>
+              </div>
+              <div class="sum-row">
+                <span>Base Quantum Energy</span>
+                <strong id="sum-base-fare" class="mono">—</strong>
+              </div>
+              <div class="sum-row">
+                <span>Carry-On Compression</span>
+                <strong id="sum-luggage-fare" class="mono">—</strong>
+              </div>
+              <div class="sum-row" id="sum-discount-row" hidden>
+                <span>Night Wave Off-Peak (-10%)</span>
+                <strong id="sum-discount-amt" class="mono text-success">—</strong>
+              </div>
+              <div class="sum-row">
+                <span>Grid Stabilization Tax (5%)</span>
+                <strong id="sum-tax-fare" class="mono">—</strong>
+              </div>
+              <div class="sum-divider"></div>
+              <div class="sum-total-row">
+                <span>Total Payable</span>
+                <strong id="sum-total-price" class="mono total-price-text">—</strong>
+              </div>
+            </div>
+
+            <div class="eco-savings-card">
+              <div class="eco-icon">&#9889;</div>
+              <div>
+                <strong>Environmental &amp; Time Impact</strong>
+                <p id="sum-eco-note">Pick any global hub or custom Google Maps pin to calculate time &amp; CO₂ savings.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 SAFETY & FAQS (RPG Stat Bars + Matter Scanner + Minimalist Accordion) -->
+    <section id="safety" class="section-block">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-num mono">05 / SAFETY PROTOCOLS &amp; TRAVELER TRUST</span>
+          <h2 class="section-title">Safety &amp; <em>Questions</em></h2>
+          <p class="section-desc">
+            Test our Dual-Buffer Fail-Safe under stress, run everyday items through our Matter Scanner,
+            and explore the science behind zero-risk teleportation.
+          </p>
+        </div>
+
+        <div class="safety-interactive-grid reveal-up">
+          <div class="safety-card grail-surface">
+            <div class="card-badge mono">LIVE FAIL-SAFE STAT CONSOLE</div>
+            <h3>What If Something Goes Wrong?</h3>
+            <p>
+              Every booth runs an isolated <strong>Dual-Buffer Quantum Rollback</strong>. Even if a solar flare
+              interrupts transmission mid-burst, your intact biological state never leaves Delhi until arrival locks.
+            </p>
+
+            <div class="failsafe-console" id="failsafe-console">
+              <div class="failsafe-status-row">
+                <span class="mono">RELAY LINK</span>
+                <span class="mono status-ok" id="failsafe-status-text">NOMINAL (0.000% PACKET LOSS)</span>
+              </div>
+              <div class="failsafe-bars">
+                <div class="fs-bar"><div class="fs-fill" id="fs-buffer-a" style="width:100%"></div><span>Origin Buffer A (Delhi Lock)</span></div>
+                <div class="fs-bar"><div class="fs-fill" id="fs-buffer-b" style="width:100%"></div><span>Relay Integrity</span></div>
+              </div>
+              <div class="failsafe-log mono" id="failsafe-log">
+                &gt; System armed. Waiting for anomaly stress test...
+              </div>
+              <button type="button" class="btn-warning-sm" id="trigger-anomaly-btn">
+                Simulate Mid-Transit Power Drop
+              </button>
+            </div>
+          </div>
+
+          <div class="safety-card grail-surface">
+            <div class="card-badge mono">MATTER CLEARANCE DECK</div>
+            <h3>What Can I Carry?</h3>
+            <p>
+              Select an item below to run it through our <strong>2040 Sub-Atomic Clearance Scanner</strong>
+              for instant boarding status.
+            </p>
+
+            <div class="scanner-items-grid" id="scanner-items-grid">
+              <button type="button" class="scan-chip active" data-item="laptop">Quantum Laptop</button>
+              <button type="button" class="scan-chip" data-item="coffee">Hot Chai Cup</button>
+              <button type="button" class="scan-chip" data-item="pet">Pet Cat (Milo)</button>
+              <button type="button" class="scan-chip" data-item="pacemaker">Medical Implant</button>
+              <button type="button" class="scan-chip" data-item="gold">50kg Gold Bullion</button>
+              <button type="button" class="scan-chip" data-item="fireworks">Lithium Fireworks</button>
+            </div>
+
+            <div class="scanner-result-box" id="scanner-result-box">
+              <div class="scan-verdict-header">
+                <span class="verdict-pill cleared" id="scan-verdict-pill">CLEARED &bull; POCKET CARRY</span>
+                <span class="mono" id="scan-item-mass">Mass: 1.2 kg</span>
+              </div>
+              <h4 id="scan-item-title">Quantum Laptop &amp; Electronics</h4>
+              <p id="scan-item-desc">
+                Solid-state electronics, phones, and encrypted drives pass effortlessly. Solid-state memories are checksummed identically with zero data loss.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-container grail-surface reveal-up">
+          <div class="faq-header">
+            <span class="mono section-num">FREQUENTLY ASKED QUESTIONS</span>
+            <h3>Everything First-Time Teleporters Ask</h3>
+          </div>
+          <div class="faq-list" id="faq-list">
+            <!-- Populated by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Grail-Style CTA -->
+    <section class="closing-cta reveal-up">
+      <div class="container closing-inner">
+        <span class="mono section-num">READY TO LEAVE AIRPORTS BEHIND?</span>
+        <h2>Arrive before you even finish blinking.</h2>
+        <a href="#booking" class="btn-primary-lg">Step Into Booth CP-01 &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <span class="brand-text">TelePort <em>Express</em></span>
+          <span class="year-badge">2040</span>
+        </div>
+        <p>
+          Connaught Place Quantum Hub, New Delhi — 110001.
+          Licensed by the Global Quantum Transit Authority (GQTA-2040).
+        </p>
+      </div>
+      <div class="footer-links">
+        <h4>Transit Network</h4>
+        <a href="#hero">Delhi Launchpad</a>
+        <a href="#how-it-works">Scan &rarr; Rebuild Lab</a>
+        <a href="#destinations">Global Arrival Deck</a>
+        <a href="#booking">Lock Quantum Pass</a>
+      </div>
+      <div class="footer-links">
+        <h4>Safety &amp; Transparency</h4>
+        <a href="#safety">Dual-Buffer Fail-Safe</a>
+        <a href="#safety">Matter Clearance Rules</a>
+        <a href="#safety">Heisenberg No-Cloning</a>
+        <button type="button" class="footer-link-btn" id="open-ai-brief-btn">Judges: AI &amp; Architecture Brief</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2040 TelePort Express Transit Corp. Crafted for AAGAZ Code Canvas Round 2.</span>
+      <span class="mono">ALL BOOTHS OPERATIONAL &bull; LATENCY 1.42s</span>
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation & Interactive Quantum Boarding Pass Modal -->
+  <div class="modal-backdrop" id="confirmation-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-pass-title">
+    <div class="modal-card grail-surface">
+      <button type="button" class="modal-close" id="close-confirm-modal" aria-label="Close confirmation">&times;</button>
+
+      <div class="modal-sequence" id="modal-sequence">
+        <div class="seq-pulse-ring"></div>
+        <h3 id="modal-seq-title">Initializing Quantum Booth Lock...</h3>
+        <p class="mono" id="modal-seq-sub">Allocating entangled photon corridor from Delhi...</p>
+      </div>
+
+      <div class="boarding-pass-wrap" id="boarding-pass-wrap" hidden>
+        <div class="pass-confirmed-banner">
+          <span class="check-circle">&#10003;</span>
+          <div>
+            <h3 id="modal-pass-title">Teleportation Confirmed!</h3>
+            <p>Your Quantum Boarding Pass is ready. Step into your booth 5 minutes before wave lock.</p>
+          </div>
+        </div>
+
+        <div class="quantum-pass" id="printable-pass">
+          <div class="pass-top">
+            <div>
+              <span class="mono pass-label">TELEPORT EXPRESS &bull; QUANTUM PASS</span>
+              <h4 id="pass-route-heading">—</h4>
+            </div>
+            <div class="pass-id-box">
+              <span class="mono pass-label">QUANTUM HASH</span>
+              <strong class="mono" id="pass-id-code">—</strong>
+            </div>
+          </div>
+
+          <div class="pass-details-grid">
+            <div><span>Traveler</span><strong id="pass-traveler">—</strong></div>
+            <div><span>Departure Date</span><strong id="pass-date" class="mono">—</strong></div>
+            <div><span>Wave &amp; Gate</span><strong id="pass-wave">—</strong></div>
+            <div><span>Transit Duration</span><strong id="pass-duration" class="mono">—</strong></div>
+            <div><span>Passengers / Class</span><strong id="pass-class">—</strong></div>
+            <div><span>Total Paid</span><strong id="pass-total" class="mono">—</strong></div>
+          </div>
+
+          <div class="pass-bottom">
+            <div class="qr-box" id="pass-qr-box" aria-label="Quantum Verification Matrix"></div>
+            <div class="pass-instructions">
+              <strong class="mono">BOOTH PROTOCOL</strong>
+              <p>Present this Quantum Hash at the Connaught Place iris gate. Remove unencrypted magnetic jewelry prior to Cryo-Scan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary-lg" id="print-pass-btn">Print / Save Pass</button>
+          <button type="button" class="btn-primary-lg" id="done-pass-btn">Book Another Trip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Quantum Passes Drawer Modal -->
+  <div class="modal-backdrop" id="passes-modal" hidden role="dialog" aria-modal="true" aria-labelledby="passes-modal-title">
+    <div class="modal-card grail-surface">
+      <button type="button" class="modal-close" id="close-passes-modal" aria-label="Close passes">&times;</button>
+      <h3 id="passes-modal-title">Your Saved Quantum Passes</h3>
+      <p class="modal-sub">Stored locally for instant offline demo access.</p>
+      <div class="saved-passes-list" id="saved-passes-list"></div>
+    </div>
+  </div>
+
+  <!-- Judges AI & Architecture Brief Modal -->
+  <div class="modal-backdrop" id="ai-brief-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ai-brief-title">
+    <div class="modal-card grail-surface modal-wide">
+      <button type="button" class="modal-close" id="close-ai-brief-modal" aria-label="Close brief">&times;</button>
+      <span class="section-num mono">AAGAZ CODE CANVAS &bull; ROUND 2 TRANSPARENCY BRIEF</span>
+      <h3 id="ai-brief-title">AI Usage, Architecture &amp; Workflow Explanation</h3>
+      <div class="ai-brief-grid">
+        <div class="brief-block">
+          <h4>1. What We Built (Zero Templates)</h4>
+          <p>100% custom HTML5, CSS3, and modular ES6 JavaScript—zero pre-made templates, zero external UI frameworks, works completely offline in a browser.</p>
+        </div>
+        <div class="brief-block">
+          <h4>2. How AI Was Used</h4>
+          <ul>
+            <li><strong>Editorial UI/UX Direction:</strong> Adapted high-contrast black-and-lavender editorial typography, floating collectible destination cards, and interactive 3D totem showcase to TelePort Express.</li>
+            <li><strong>Canvas 3D &amp; 2D Engines:</strong> Co-developed custom 3D icosahedron totem projection and Scan-Transmit-Rebuild animation loops in <code>js/animations.js</code>.</li>
+            <li><strong>Interactive Logic:</strong> Built fare calculator, route validation, anomaly rollback simulator, and <code>localStorage</code> pass persistence in <code>js/booking.js</code>.</li>
+          </ul>
+        </div>
+        <div class="brief-block">
+          <h4>3. Verification Workflow</h4>
+          <p>Every fare calculation, DOM ID contract, and UI state transition was verified with automated Node unit tests (<code>tests/booking.test.mjs</code>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
