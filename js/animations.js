@@ -181,14 +181,15 @@ export function initHeroPortal() {
       '#c084fc';
 
     // Core Aura
-    const grad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, 130 + pulseStrength * 45);
+    const grad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, 145 + pulseStrength * 45);
     grad.addColorStop(0, accent);
-    grad.addColorStop(0.35, 'rgba(192, 132, 252, 0.16)');
+    grad.addColorStop(0.4, 'rgba(255, 60, 172, 0.28)');
+    grad.addColorStop(0.75, 'rgba(139, 92, 246, 0.14)');
     grad.addColorStop(1, 'transparent');
     ctx.fillStyle = grad;
-    ctx.globalAlpha = 0.45 + pulseStrength * 0.35;
+    ctx.globalAlpha = 0.62 + pulseStrength * 0.35;
     ctx.beginPath();
-    ctx.arc(w / 2, h / 2, 150, 0, Math.PI * 2);
+    ctx.arc(w / 2, h / 2, 160, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
 
@@ -199,33 +200,41 @@ export function initHeroPortal() {
     edges.forEach(([i, j]) => {
       const a = pts[i];
       const b = pts[j];
-      const depthAlpha = Math.max(0.18, Math.min(0.95, (a.z + b.z + 2.2) * 0.32));
+      const depthAlpha = Math.max(0.24, Math.min(0.98, (a.z + b.z + 2.2) * 0.34));
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.strokeStyle = depthAlpha > 0.6 ? accent : secondary;
       ctx.globalAlpha = depthAlpha;
-      ctx.lineWidth = depthAlpha > 0.6 ? 1.8 : 1.1;
+      ctx.lineWidth = depthAlpha > 0.6 ? 2.1 : 1.25;
       ctx.stroke();
     });
 
     pts.forEach((p) => {
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.z > 0 ? 3.2 : 2.0, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.z > 0 ? 3.5 : 2.1, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
-      ctx.globalAlpha = Math.max(0.25, (p.z + 1.4) * 0.45);
+      ctx.globalAlpha = Math.max(0.3, (p.z + 1.4) * 0.48);
       ctx.fill();
     });
 
-    // Orbital ring
+    // Dual Chromatic Orbital Rings
     ctx.save();
     ctx.translate(w / 2, h / 2);
     ctx.rotate(rotY * 0.4);
     ctx.beginPath();
-    ctx.ellipse(0, 0, 126, 40, 0.35, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 130, 42, 0.35, 0, Math.PI * 2);
     ctx.strokeStyle = accent;
-    ctx.globalAlpha = 0.32;
-    ctx.lineWidth = 1.2;
+    ctx.globalAlpha = 0.48;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.rotate(-rotY * 0.8);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 118, 36, -0.45, 0, Math.PI * 2);
+    ctx.strokeStyle = secondary;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.restore();
 
